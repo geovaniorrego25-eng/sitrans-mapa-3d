@@ -552,6 +552,15 @@ body.mod-inicio #a-leg{left:300px}
 .chip b{font-weight:700}
 .rep-how{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);color:#173a73;font-size:12.5px;line-height:1.6}
 .rep-how b{display:inline-flex;align-items:center;gap:5px}
+/* panel contextual: el contenido se desplaza dentro del panel (rueda y dedo) */
+#a-ctx-in{display:flex;flex-direction:column;flex:1;min-height:0}
+#a-ctx .ctx-b{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+#a-ctx .ctx-h,#a-ctx .tabs{flex:none}
+@media (max-width:760px){ #a-ctx .ctx-h{padding:12px 14px 10px} #a-ctx .ctx-h h2{font-size:19px} #a-ctx .ctx-b{padding:14px 14px 24px} }
+body.ctx-on #a-kpis{display:flex;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+body.ctx-on .kpi{flex:0 0 196px}
+@media (max-width:760px){ body.ctx-on .kpi{flex:0 0 148px} }
+@media (max-width:760px){ #a-ctx{height:78vh;height:78dvh} }
 
 </style>
 </head><body>
@@ -3248,7 +3257,7 @@ addEventListener('resize', () => { layoutTarget(); applyView(); });
 function layoutTarget() {
   const mob = innerWidth <= 760, sbw = mob ? 0 : (document.body.classList.contains('side-min') ? 68 : 236), tbh = mob ? 56 : 60;
   const ctx = document.body.classList.contains('ctx-on');
-  VO.t = { L: sbw, T: tbh + (MOD === 'inicio' ? (mob ? 82 : 116) : 0), R: ctx && !mob ? 424 : 0, B: (mob ? 62 + (ctx ? innerHeight * .62 : 0) : 0) + (MOD === 'historial' ? 96 : 0) };
+  VO.t = { L: sbw, T: tbh + (MOD === 'inicio' ? (mob ? 82 : 116) : 0), R: ctx && !mob ? 424 : 0, B: (mob ? 62 + (ctx ? innerHeight * .78 : 0) : 0) + (MOD === 'historial' ? 96 : 0) };
 }
 (function vloop() { requestAnimationFrame(vloop); let ch = false; for (const k of ['L', 'T', 'R', 'B']) { const d = VO.t[k] - VO.c[k]; if (Math.abs(d) > .5) { VO.c[k] += d * .18; ch = true; } else if (d) { VO.c[k] = VO.t[k]; ch = true; } } if (ch) applyView(); })();
 
